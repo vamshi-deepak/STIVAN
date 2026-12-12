@@ -115,50 +115,15 @@ The rule-based engine gives repeatable scores, and the AI analyst adds context f
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    U[User] --> FE[React Frontend<br/>localhost:3000]
-    FE -- REST + JWT --> API[Express API<br/>localhost:5050]
-    FE <-- WebSocket --> WS[Socket.IO]
-    WS --- API
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="STIVAN system architecture: React frontend, Express API with Socket.IO, five core modules, MongoDB, RAG store, SMTP and AI services" width="100%">
+</p>
 
-    API --> AUTH[Auth & RBAC]
-    API --> ENG[STIVAN 2.0<br/>Evaluation Engine]
-    API --> AZ[Analyst Zero<br/>AI Analysis]
-    API --> CHAT[Advisor Chatbot]
-    API --> COM[Community]
+### Request lifecycle (example: evaluating an idea)
 
-    AZ --> PPLX[Perplexity<br/>Live Research]
-    AZ --> GEM[Google Gemini]
-    AZ -. fallback .-> GPT[OpenAI GPT-4]
-    AZ --> RAG[RAG Vector Store]
-    CHAT --> GEM
-
-    AUTH & ENG & AZ & CHAT & COM --> DB[(MongoDB)]
-    AUTH --> MAIL[SMTP Email]
-```
-
-**Request lifecycle (example: evaluating an idea)**
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant React
-    participant Express
-    participant Engine as Master Evaluator
-    participant MongoDB
-
-    User->>React: Submits idea form
-    React->>Express: POST /api/ideas/evaluate (JWT)
-    Express->>Express: Verify token & user
-    Express->>Engine: evaluateStartupIdea(idea)
-    Engine->>Engine: 8-dimension scoring
-    Engine->>Engine: Market signals, financials, SWOT, roadmap
-    Engine-->>Express: Comprehensive report
-    Express->>MongoDB: Save Idea + chat summary
-    Express-->>React: 201 Created + report
-    React-->>User: Score, verdict & full analysis
-```
+<p align="center">
+  <img src="docs/images/evaluation-flow.svg" alt="Sequence of an idea evaluation request from the user through React, Express and the Master Evaluator to MongoDB and back" width="100%">
+</p>
 
 ---
 
@@ -168,17 +133,9 @@ sequenceDiagram
 
 The **Master Evaluator** (`backend/services/masterEvaluator.js`) runs five analysis services in order and combines their output into one report.
 
-```
-Idea Input
-   │
-   ├─► 1. Advanced Evaluator   → 8 dimension scores + reasoning + suggestions
-   ├─► 2. Market Signals       → search interest, trend direction, demand, competition
-   ├─► 3. Financial Projector  → costs, burn rate, revenue, break-even, funding
-   ├─► 4. SWOT Analyzer        → strengths, weaknesses, opportunities, threats
-   ├─► 5. Roadmap Generator    → phases, timeline, milestones, critical path
-   │
-   └─► Visual Enhancer → final report (badges, progress bars, highlights)
-```
+<p align="center">
+  <img src="docs/images/evaluation-pipeline.svg" alt="STIVAN 2.0 pipeline: idea input flows through five services (Advanced Evaluator, Market Signals, Financial Projector, SWOT Analyzer, Roadmap Generator), then the Visual Enhancer, producing the comprehensive report" width="100%">
+</p>
 
 **Dimension weights**
 
