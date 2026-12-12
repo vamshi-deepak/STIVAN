@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="630" viewBox="0 0 1160 630" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>STIVAN 2.0 Evaluation Pipeline</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #F8FAFC; }
+      .subtitle { font-size: 14px; fill: #94A3B8; }
+      .name { font-size: 16px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+      .sub { font-size: 12.5px; fill: #E2E8F0; text-anchor: middle; }
+      .edge { stroke: #94A3B8; stroke-width: 1.8; fill: none; }
+      .edge-strong { stroke: #94A3B8; stroke-width: 2.6; fill: none; }
+      .group-label { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; fill: #64748B; }
+      .badge { fill: #0F172A; stroke: #5EEAD4; stroke-width: 1.5; }
+      .badge-txt { font-size: 13px; font-weight: 700; fill: #5EEAD4; text-anchor: middle; }
+      .blue   { fill: #2563EB; stroke: #60A5FA; stroke-width: 1.5; }
+      .purple { fill: #7C3AED; stroke: #A78BFA; stroke-width: 1.5; }
+      .teal   { fill: #0F766E; stroke: #2DD4BF; stroke-width: 1.5; }
+      .green  { fill: #15803D; stroke: #4ADE80; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="1" y="1" width="1158" height="628" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="40" y="52" class="title">STIVAN 2.0 Evaluation Pipeline</text>
+  <text x="40" y="76" class="subtitle">How one idea becomes a full report (no AI involved: same input, same output)</text>
+
+  <!-- Input -->
+  <rect x="300" y="100" width="560" height="68" rx="10" class="blue"/>
+  <text x="580" y="128" class="name">Idea Input</text>
+  <text x="580" y="152" class="sub">title · description · market size · team strength (1–10) · traction stage</text>
+
+  <line x1="580" y1="168" x2="580" y2="203" class="edge-strong" marker-end="url(#arrow)"/>
+
+  <!-- Master Evaluator group -->
+  <rect x="30" y="205" width="1100" height="170" rx="12" fill="#111C33" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="46" y="227" class="group-label">MASTER EVALUATOR · RUNS THESE FIVE SERVICES IN ORDER</text>
+
+  <!-- Arrows between stages -->
+  <line x1="236" y1="300" x2="263" y2="300" class="edge" marker-end="url(#arrow)"/>
+  <line x1="456" y1="300" x2="483" y2="300" class="edge" marker-end="url(#arrow)"/>
+  <line x1="676" y1="300" x2="703" y2="300" class="edge" marker-end="url(#arrow)"/>
+  <line x1="896" y1="300" x2="923" y2="300" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Stage 1 -->
+  <rect x="45" y="242" width="190" height="118" rx="10" class="teal"/>
+  <circle cx="140" cy="266" r="13" class="badge"/><text x="140" y="271" class="badge-txt">1</text>
+  <text x="140" y="302" class="name">Advanced Evaluator</text>
+  <text x="140" y="324" class="sub">8 dimension scores</text>
+  <text x="140" y="342" class="sub">reasoning &amp; suggestions</text>
+
+  <!-- Stage 2 -->
+  <rect x="265" y="242" width="190" height="118" rx="10" class="teal"/>
+  <circle cx="360" cy="266" r="13" class="badge"/><text x="360" y="271" class="badge-txt">2</text>
+  <text x="360" y="302" class="name">Market Signals</text>
+  <text x="360" y="324" class="sub">search interest, trend</text>
+  <text x="360" y="342" class="sub">demand, competition</text>
+
+  <!-- Stage 3 -->
+  <rect x="485" y="242" width="190" height="118" rx="10" class="teal"/>
+  <circle cx="580" cy="266" r="13" class="badge"/><text x="580" y="271" class="badge-txt">3</text>
+  <text x="580" y="302" class="name">Financial Projector</text>
+  <text x="580" y="324" class="sub">costs, burn rate, revenue</text>
+  <text x="580" y="342" class="sub">break-even, funding</text>
+
+  <!-- Stage 4 -->
+  <rect x="705" y="242" width="190" height="118" rx="10" class="teal"/>
+  <circle cx="800" cy="266" r="13" class="badge"/><text x="800" y="271" class="badge-txt">4</text>
+  <text x="800" y="302" class="name">SWOT Analyzer</text>
+  <text x="800" y="324" class="sub">strengths, weaknesses</text>
+  <text x="800" y="342" class="sub">opportunities, threats</text>
+
+  <!-- Stage 5 -->
+  <rect x="925" y="242" width="190" height="118" rx="10" class="teal"/>
+  <circle cx="1020" cy="266" r="13" class="badge"/><text x="1020" y="271" class="badge-txt">5</text>
+  <text x="1020" y="302" class="name">Roadmap Generator</text>
+  <text x="1020" y="324" class="sub">5 phases, timeline</text>
+  <text x="1020" y="342" class="sub">milestones, critical path</text>
+
+  <line x1="580" y1="375" x2="580" y2="408" class="edge-strong" marker-end="url(#arrow)"/>
+
+  <!-- Visual Enhancer -->
+  <rect x="430" y="410" width="300" height="62" rx="10" class="purple"/>
+  <text x="580" y="436" class="name">Visual Enhancer</text>
+  <text x="580" y="458" class="sub">badges, progress bars, highlights</text>
+
+  <line x1="580" y1="472" x2="580" y2="503" class="edge-strong" marker-end="url(#arrow)"/>
+
+  <!-- Final report -->
+  <rect x="160" y="505" width="840" height="92" rx="10" class="green"/>
+  <text x="580" y="534" class="name">Comprehensive Report</text>
+  <text x="580" y="558" class="sub">score · verdict · investment readiness · 8-dimension breakdown · SWOT · financial projections</text>
+  <text x="580" y="580" class="sub">execution roadmap · success probability · executive summary · top recommendations · next steps</text>
+</svg>

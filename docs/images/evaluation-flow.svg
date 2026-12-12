@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>STIVAN Request Lifecycle: Evaluating an Idea</title>
+  <defs>
+    <marker id="req" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#93C5FD"/>
+    </marker>
+    <marker id="res" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#86EFAC"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #F8FAFC; }
+      .subtitle { font-size: 14px; fill: #94A3B8; }
+      .name { font-size: 16px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+      .life { stroke: #334155; stroke-width: 1.5; stroke-dasharray: 5 5; }
+      .req { stroke: #93C5FD; stroke-width: 1.8; fill: none; }
+      .res { stroke: #86EFAC; stroke-width: 1.8; fill: none; stroke-dasharray: 7 5; }
+      .label { font-size: 13.5px; fill: #E2E8F0; text-anchor: middle; }
+      .label-left { font-size: 13.5px; fill: #E2E8F0; }
+      .badge-req { fill: #1E293B; stroke: #93C5FD; stroke-width: 1.5; }
+      .badge-res { fill: #1E293B; stroke: #86EFAC; stroke-width: 1.5; }
+      .badge-txt { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .note { fill: #134E4A; stroke: #2DD4BF; stroke-width: 1.5; }
+      .note-txt { font-size: 13.5px; fill: #F0FDFA; text-anchor: middle; }
+      .legend { font-size: 13px; fill: #CBD5E1; }
+      .blue   { fill: #2563EB; stroke: #60A5FA; stroke-width: 1.5; }
+      .purple { fill: #7C3AED; stroke: #A78BFA; stroke-width: 1.5; }
+      .teal   { fill: #0F766E; stroke: #2DD4BF; stroke-width: 1.5; }
+      .green  { fill: #15803D; stroke: #4ADE80; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="1" y="1" width="1198" height="738" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="40" y="52" class="title">Request Lifecycle: Evaluating an Idea</text>
+  <text x="40" y="76" class="subtitle">What happens between clicking "Evaluate" and seeing the report</text>
+
+  <!-- Lifelines -->
+  <line x1="120"  y1="150" x2="120"  y2="670" class="life"/>
+  <line x1="360"  y1="150" x2="360"  y2="670" class="life"/>
+  <line x1="600"  y1="150" x2="600"  y2="670" class="life"/>
+  <line x1="840"  y1="150" x2="840"  y2="670" class="life"/>
+  <line x1="1080" y1="150" x2="1080" y2="670" class="life"/>
+
+  <!-- Participants -->
+  <rect x="30"  y="100" width="180" height="50" rx="10" class="blue"/>
+  <text x="120" y="131" class="name">User</text>
+  <rect x="270" y="100" width="180" height="50" rx="10" class="blue"/>
+  <text x="360" y="131" class="name">React Frontend</text>
+  <rect x="510" y="100" width="180" height="50" rx="10" class="purple"/>
+  <text x="600" y="131" class="name">Express API</text>
+  <rect x="750" y="100" width="180" height="50" rx="10" class="teal"/>
+  <text x="840" y="131" class="name">Master Evaluator</text>
+  <rect x="990" y="100" width="180" height="50" rx="10" class="green"/>
+  <text x="1080" y="131" class="name">MongoDB</text>
+
+  <!-- 1. User -> React -->
+  <line x1="132" y1="200" x2="357" y2="200" class="req" marker-end="url(#req)"/>
+  <text x="240" y="190" class="label">Submits idea form</text>
+  <circle cx="120" cy="200" r="11" class="badge-req"/><text x="120" y="204" class="badge-txt">1</text>
+
+  <!-- 2. React -> Express -->
+  <line x1="372" y1="250" x2="597" y2="250" class="req" marker-end="url(#req)"/>
+  <text x="480" y="240" class="label">POST /api/ideas/evaluate (JWT)</text>
+  <circle cx="360" cy="250" r="11" class="badge-req"/><text x="360" y="254" class="badge-txt">2</text>
+
+  <!-- 3. Express self: verify token -->
+  <path d="M611,292 H650 V312 H604" class="req" marker-end="url(#req)"/>
+  <text x="662" y="307" class="label-left">Verify token &amp; load user</text>
+  <circle cx="600" cy="300" r="11" class="badge-req"/><text x="600" y="304" class="badge-txt">3</text>
+
+  <!-- 4. Express -> Master Evaluator -->
+  <line x1="612" y1="355" x2="837" y2="355" class="req" marker-end="url(#req)"/>
+  <text x="720" y="345" class="label">evaluateStartupIdea(idea)</text>
+  <circle cx="600" cy="355" r="11" class="badge-req"/><text x="600" y="359" class="badge-txt">4</text>
+
+  <!-- 5. Evaluator processing note -->
+  <rect x="680" y="385" width="320" height="64" rx="10" class="note"/>
+  <text x="840" y="412" class="note-txt">Scores 8 dimensions, then builds market</text>
+  <text x="840" y="432" class="note-txt">signals, financials, SWOT and roadmap</text>
+  <circle cx="680" cy="417" r="11" class="badge-req"/><text x="680" y="421" class="badge-txt">5</text>
+
+  <!-- 6. Evaluator -> Express (response) -->
+  <line x1="828" y1="490" x2="603" y2="490" class="res" marker-end="url(#res)"/>
+  <text x="720" y="480" class="label">Comprehensive report</text>
+  <circle cx="840" cy="490" r="11" class="badge-res"/><text x="840" y="494" class="badge-txt">6</text>
+
+  <!-- 7. Express -> MongoDB -->
+  <line x1="612" y1="540" x2="1077" y2="540" class="req" marker-end="url(#req)"/>
+  <text x="720" y="530" class="label">Save idea + chat summary</text>
+  <circle cx="600" cy="540" r="11" class="badge-req"/><text x="600" y="544" class="badge-txt">7</text>
+
+  <!-- 8. Express -> React (response) -->
+  <line x1="588" y1="590" x2="363" y2="590" class="res" marker-end="url(#res)"/>
+  <text x="480" y="580" class="label">201 Created + report</text>
+  <circle cx="600" cy="590" r="11" class="badge-res"/><text x="600" y="594" class="badge-txt">8</text>
+
+  <!-- 9. React -> User (response) -->
+  <line x1="348" y1="640" x2="123" y2="640" class="res" marker-end="url(#res)"/>
+  <text x="240" y="630" class="label">Score, verdict &amp; full analysis</text>
+  <circle cx="360" cy="640" r="11" class="badge-res"/><text x="360" y="644" class="badge-txt">9</text>
+
+  <!-- Legend -->
+  <g transform="translate(40,700)">
+    <line x1="0" y1="0" x2="36" y2="0" class="req" marker-end="url(#req)"/>
+    <text x="46" y="5" class="legend">Request / call</text>
+    <line x1="170" y1="0" x2="206" y2="0" class="res" marker-end="url(#res)"/>
+    <text x="216" y="5" class="legend">Response</text>
+  </g>
+</svg>
